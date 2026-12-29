@@ -9,6 +9,7 @@
   var KEYS = {
     THEME: 'playsmart_theme',
     DRILLS: 'playsmart_completed_drills',
+    DRILL_HISTORY: 'playsmart_drill_history',
     ROUTINES: 'playsmart_completed_routines',
     QUIZ_BEST: 'playsmart_quiz_best',
     QUIZ_ATTEMPTS: 'playsmart_quiz_attempts',
@@ -618,7 +619,7 @@
 
   function initTheme() {
     var saved = readJSON(KEYS.THEME, null);
-    var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
+    var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
     applyTheme(theme);
     document.addEventListener('click', function (e) {
       var btn = e.target.closest('[data-theme-toggle]');
@@ -695,18 +696,28 @@
     if (user && mode !== 'signup' && mode !== 'signin') {
       var done = readJSON(KEYS.DRILLS, []);
       var best = readJSON(KEYS.QUIZ_BEST, null);
+      var hist = readJSON(KEYS.DRILL_HISTORY, []);
       titleEl.textContent = 'Athlete Profile';
       subEl.textContent = 'Signed in locally via browser storage.';
+      var recentHTML = hist.slice(0, 3).map(function (item) {
+        return (
+          '<div class="recent-history-item">' +
+          '  <span><strong>' + escapeHTML(item.title) + '</strong> <span class="meta-line">· ' + escapeHTML(item.sport) + '</span></span>' +
+          '  <span class="recent-history-meta">' + escapeHTML(formatShortDate(item.completedAt)) + '</span>' +
+          '</div>'
+        );
+      }).join('');
       body.innerHTML =
         '<div style="padding:1rem;border:1px solid var(--border);border-radius:10px;background:var(--bg-canvas);margin-bottom:1rem;">' +
         '  <div style="font-size:1.15rem;font-weight:800;">' + escapeHTML(user.name) + '</div>' +
         '  <div class="meta-line">' + escapeHTML(user.email) + '</div>' +
         '  <div class="meta-line" style="margin-top:0.35rem;">Focus: ' + escapeHTML(user.sport) + ' · ' + escapeHTML(user.level) + '</div>' +
         '</div>' +
-        '<div class="grid-2" style="margin-bottom:1.1rem;">' +
+        '<div class="grid-2" style="margin-bottom:1rem;">' +
         '  <div class="stat-tile"><div class="stat-label">Drills Done</div><div class="stat-value">' + done.length + '/' + DRILLS.length + '</div></div>' +
         '  <div class="stat-tile"><div class="stat-label">Best Quiz</div><div class="stat-value">' + (best !== null ? best + '%' : '—') + '</div></div>' +
         '</div>' +
+        (recentHTML ? '<div style="margin-bottom:1rem;"><div class="meta-line" style="margin-bottom:0.45rem;">Recent Learned Drills</div><div class="recent-history-list">' + recentHTML + '</div></div>' : '') +
         '<button type="button" class="btn btn-secondary" style="width:100%;" id="ps-signout-btn">Sign Out</button>';
       document.getElementById('ps-signout-btn').addEventListener('click', function () {
         localStorage.removeItem(KEYS.CURRENT_USER);
@@ -888,8 +899,47 @@
     });
   }
 
+  function formatShortDate(iso) {
+    try {
+      var d = new Date(iso);
+      return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) +
+        ' · ' + d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+    } catch (e) {
+      return 'Recently';
+    }
+  }
+
+  function findDrillById(id) {
+    for (var i = 0; i < DRILLS.length; i++) {
+      if (DRILLS[i].id === id) return DRILLS[i];
+    }
+    return null;
+  }
+
+  function getDrillHistory() {
+    var raw = readJSON(KEYS.DRILL_HISTORY, []);
+    return Array.isArray(raw) ? raw : [];
+  }
+
+  function logDrillToHistory(drill) {
+    var history = getDrillHistory();
+    history.unshift({
+      entryId: 'h-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
+      id: drill.id,
+      title: drill.title,
+      sport: drill.sport,
+      category: drill.category,
+      level: drill.level,
+      duration: drill.duration,
+      reps: drill.reps,
+      completedAt: new Date().toISOString(),
+    });
+    if (history.length > 200) history = history.slice(0, 200);
+    writeJSON(KEYS.DRILL_HISTORY, history);
+  }
+
   /* -------------------------------------------------------
-     Homepage Personal Snapshot Counters
+     Homepage Personal Snapshot Counters + Recent History
      ------------------------------------------------------- */
   function initHomeSnapshot() {
     var doneEl = document.getElementById('snap-drills');
@@ -909,6 +959,23 @@
     if (quizEl) quizEl.textContent = best !== null ? best + '%' : '—';
     var barEl = document.getElementById('snap-bar');
     if (barEl) barEl.style.width = pct + '%';
+
+    var recentWrap = document.getElementById('home-recent-history');
+    if (recentWrap) {
+      var history = getDrillHistory().slice(0, 4);
+      if (!history.length) {
+        recentWrap.innerHTML = '<div class="meta-line">No drills logged yet. Complete any drill on the Drills page to start building your history.</div>';
+      } else {
+        recentWrap.innerHTML = history.map(function (item) {
+          return (
+            '<div class="recent-history-item">' +
+            '  <div><strong>' + escapeHTML(item.title) + '</strong> <span class="meta-line">· ' + escapeHTML(item.sport) + ' · ' + escapeHTML(item.level) + ' · ' + item.duration + ' min</span></div>' +
+            '  <div class="recent-history-meta">' + escapeHTML(formatShortDate(item.completedAt)) + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+    }
   }
 
   /* -------------------------------------------------------
@@ -1009,16 +1076,19 @@
         var id = checkBtn.getAttribute('data-toggle-drill');
         var done = readJSON(KEYS.DRILLS, []);
         var idx = done.indexOf(id);
+        var drillObj = findDrillById(id);
         if (idx >= 0) {
           done.splice(idx, 1);
-          showToast('Drill unmarked.');
+          showToast('Drill unmarked. Past history entry kept.');
         } else {
           done.push(id);
-          showToast('Great work! Drill saved to your progress.');
+          if (drillObj) logDrillToHistory(drillObj);
+          showToast('Great work! Drill added to your learned history.');
         }
         writeJSON(KEYS.DRILLS, done);
         updateStats();
         renderDrills();
+        renderHistory();
         return;
       }
 
@@ -1042,7 +1112,7 @@
               clearInterval(activeTimer.handle);
               activeTimer.handle = null;
               activeTimer.secs = 0;
-              showToast('Drill timer complete! Mark it done to save progress.');
+              showToast('Drill timer complete! Mark it done to save to history.');
             }
             var liveBtn = grid.querySelector('[data-timer-drill="' + tid + '"]');
             if (liveBtn) {
@@ -1059,6 +1129,83 @@
     });
     if (searchInput) searchInput.addEventListener('input', renderDrills);
 
+    // Learned Drills History Log
+    var historyBody = document.getElementById('history-table-body');
+    var historyFilter = document.getElementById('history-sport-filter');
+    var historyCount = document.getElementById('history-count');
+    var historyClearBtn = document.getElementById('history-clear-btn');
+
+    function renderHistory() {
+      if (!historyBody) return;
+      var allHistory = getDrillHistory();
+      var sportFilter = historyFilter ? historyFilter.value : 'all';
+      var filtered = sportFilter === 'all'
+        ? allHistory
+        : allHistory.filter(function (h) { return h.sport === sportFilter; });
+
+      var totalSessionsEl = document.getElementById('tracker-sessions');
+      if (totalSessionsEl) totalSessionsEl.textContent = String(allHistory.length);
+
+      if (historyCount) {
+        var minsLogged = filtered.reduce(function (s, h) { return s + (Number(h.duration) || 0); }, 0);
+        historyCount.textContent = filtered.length + (filtered.length === 1 ? ' session' : ' sessions') + ' · ' + minsLogged + ' min logged';
+      }
+
+      if (!filtered.length) {
+        historyBody.innerHTML = '<tr><td colspan="6" class="history-empty">No learned drills recorded yet' + (sportFilter !== 'all' ? ' for ' + escapeHTML(sportFilter) : '') + '. Mark any drill as Done above to log it with date &amp; time.</td></tr>';
+        return;
+      }
+
+      historyBody.innerHTML = filtered.map(function (h) {
+        return (
+          '<tr>' +
+          '  <td class="tabular">' + escapeHTML(formatShortDate(h.completedAt)) + '</td>' +
+          '  <td><strong>' + escapeHTML(h.sport) + '</strong><div class="meta-line">' + escapeHTML(h.category === 'indoor' ? 'Indoor' : 'Outdoor') + '</div></td>' +
+          '  <td>' + escapeHTML(h.title) + '</td>' +
+          '  <td>' + escapeHTML(h.level) + '</td>' +
+          '  <td class="tabular">' + escapeHTML(h.duration + ' min') + '<div class="meta-line">' + escapeHTML(h.reps) + '</div></td>' +
+          '  <td style="text-align:right;"><button type="button" class="history-remove-btn" data-remove-history="' + escapeHTML(h.entryId) + '">Remove</button></td>' +
+          '</tr>'
+        );
+      }).join('');
+    }
+
+    if (historyFilter) {
+      historyFilter.addEventListener('change', renderHistory);
+    }
+
+    if (historyBody) {
+      historyBody.addEventListener('click', function (e) {
+        var remBtn = e.target.closest('[data-remove-history]');
+        if (!remBtn) return;
+        var entryId = remBtn.getAttribute('data-remove-history');
+        var next = getDrillHistory().filter(function (h) { return h.entryId !== entryId; });
+        writeJSON(KEYS.DRILL_HISTORY, next);
+        renderHistory();
+        showToast('History entry removed.');
+      });
+    }
+
+    if (historyClearBtn) {
+      var confirmClearHistory = false;
+      historyClearBtn.addEventListener('click', function () {
+        if (!confirmClearHistory) {
+          confirmClearHistory = true;
+          historyClearBtn.textContent = 'Confirm Clear History';
+          setTimeout(function () {
+            confirmClearHistory = false;
+            historyClearBtn.textContent = 'Clear History';
+          }, 4000);
+          return;
+        }
+        writeJSON(KEYS.DRILL_HISTORY, []);
+        confirmClearHistory = false;
+        historyClearBtn.textContent = 'Clear History';
+        renderHistory();
+        showToast('Learned drills history cleared.');
+      });
+    }
+
     // Inline reset progress confirmation
     var resetBtn = document.getElementById('reset-progress-btn');
     var resetConfirm = document.getElementById('reset-confirm-bar');
@@ -1074,12 +1221,14 @@
       document.getElementById('reset-yes-btn').addEventListener('click', function () {
         writeJSON(KEYS.DRILLS, []);
         writeJSON(KEYS.ROUTINES, []);
+        writeJSON(KEYS.DRILL_HISTORY, []);
         resetConfirm.style.display = 'none';
         resetBtn.style.display = '';
         updateStats();
         renderDrills();
         renderRoutines();
-        showToast('Practice progress cleared.');
+        renderHistory();
+        showToast('Practice progress and history cleared.');
       });
     }
 
@@ -1115,6 +1264,7 @@
     updateStats();
     renderDrills();
     renderRoutines();
+    renderHistory();
   }
 
   /* -------------------------------------------------------

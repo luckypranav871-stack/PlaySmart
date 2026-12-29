@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,7 @@
   <meta property="og:title" content="PlaySmart – Your Personal Sports Training Hub">
   <meta property="og:description" content="Structured Beginner, Intermediate, and Advanced sports coaching for CMR School, Kundapally and Oroindia.com.">
   <link rel="stylesheet" href="style.css">
-  <script>try{var t=JSON.parse(localStorage.getItem('playsmart_theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  <script>try{var t=JSON.parse(localStorage.getItem('playsmart_theme'));if(t==='light')document.documentElement.setAttribute('data-theme','light');else document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 </head>
 <body>
   <header class="site-header">
@@ -123,6 +123,14 @@
             <div class="stat-sub"><a href="quiz.html" style="color:var(--accent);font-weight:700;">Challenge yourself →</a></div>
           </div>
         </div>
+
+        <div class="recent-history-box">
+          <div class="recent-history-head">
+            <h3>Recent Learned Drills</h3>
+            <a href="drills.html#learned-history">Full History →</a>
+          </div>
+          <div class="recent-history-list" id="home-recent-history"></div>
+        </div>
       </div>
     </section>
 
@@ -212,16 +220,7 @@
 
           <a class="sport-card" href="indoor.html#badminton">
             <div class="sport-card-media">
-              <svg viewBox="0 0 400 250" aria-hidden="true">
-                <rect width="400" height="250" fill="#0F4C5C"/>
-                <rect x="44" y="28" width="312" height="194" fill="#136F75" stroke="#FFFFFF" stroke-width="3"/>
-                <line x1="200" y1="28" x2="200" y2="222" stroke="#FFFFFF" stroke-width="2.5"/>
-                <line x1="44" y1="125" x2="356" y2="125" stroke="rgba(255,255,255,0.6)" stroke-dasharray="6 4"/>
-                <g transform="translate(200,125) rotate(-32)">
-                  <path d="M-28 -16 L6 -8 L6 8 L-28 16 Z" fill="#FFFFFF" stroke="#0B1424" stroke-width="2"/>
-                  <circle cx="14" cy="0" r="10" fill="#FF6338" stroke="#FFFFFF" stroke-width="2"/>
-                </g>
-              </svg>
+              <img src="assets/badminton.jpg" alt="Badminton player preparing an overhead shot on an indoor court">
             </div>
             <div class="sport-card-body">
               <div class="meta-line">Indoor · 3 Levels · Speed &amp; Overhead</div>
@@ -233,14 +232,7 @@
 
           <a class="sport-card" href="outdoor.html#basketball">
             <div class="sport-card-media">
-              <svg viewBox="0 0 400 250" aria-hidden="true">
-                <rect width="400" height="250" fill="#7A4420"/>
-                <rect x="28" y="24" width="344" height="202" fill="#A96432" stroke="#FFFFFF" stroke-width="3"/>
-                <rect x="135" y="24" width="130" height="96" fill="rgba(11,20,36,0.28)" stroke="#FFFFFF" stroke-width="2.5"/>
-                <circle cx="200" cy="120" r="34" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
-                <circle cx="200" cy="172" r="24" fill="#E6481E" stroke="#0B1424" stroke-width="2.5"/>
-                <path d="M176 172h48M200 148v48" stroke="#0B1424" stroke-width="2"/>
-              </svg>
+              <img src="assets/basketball.jpg" alt="Basketball player dribbling firmly with eyes up on the court">
             </div>
             <div class="sport-card-body">
               <div class="meta-line">Outdoor &amp; Indoor · 3 Levels · Court IQ</div>
@@ -252,15 +244,7 @@
 
           <a class="sport-card" href="indoor.html#table-tennis">
             <div class="sport-card-media">
-              <svg viewBox="0 0 400 250" aria-hidden="true">
-                <rect width="400" height="250" fill="#0F172A"/>
-                <rect x="44" y="42" width="312" height="166" rx="4" fill="#1E40AF" stroke="#FFFFFF" stroke-width="3"/>
-                <line x1="200" y1="34" x2="200" y2="216" stroke="#E2E8F0" stroke-width="5"/>
-                <line x1="44" y1="125" x2="356" y2="125" stroke="rgba(255,255,255,0.7)" stroke-width="2"/>
-                <circle cx="136" cy="96" r="22" fill="#E6481E" stroke="#FFFFFF" stroke-width="2"/>
-                <rect x="129" y="116" width="14" height="32" rx="4" fill="#D6B180" stroke="#0B1424" stroke-width="2"/>
-                <circle cx="286" cy="86" r="9" fill="#FFFFFF" stroke="#0B1424" stroke-width="1.5"/>
-              </svg>
+              <img src="assets/table-tennis.jpg" alt="Table tennis paddle, ball, and net on a blue indoor table">
             </div>
             <div class="sport-card-body">
               <div class="meta-line">Indoor · 3 Levels · Spin &amp; Reflex</div>
@@ -336,6 +320,7 @@
         </div>
         <div style="font-size:0.82rem;color:var(--text-soft);">© PlaySmart Sports Hub · Pure HTML, CSS &amp; JavaScript</div>
       </div>
+      <div class="designer-credit">Designed by <strong>K. Lakshmi Pranav</strong></div>
     </div>
   </footer>
 

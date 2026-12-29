@@ -5,43 +5,6 @@
    ========================================================= */
 
 :root {
-  --bg-canvas: #F4F7FB;
-  --bg-surface: #FFFFFF;
-  --bg-subtle: #E9EFF6;
-  --bg-nav: rgba(255, 255, 255, 0.94);
-  --bg-hero: #0B1424;
-
-  --text-main: #0B1424;
-  --text-muted: #475569;
-  --text-soft: #64748B;
-  --text-on-dark: #F8FAFC;
-
-  --border: #D5DFEB;
-  --border-strong: #B6C5D8;
-
-  --accent: #E6481E;
-  --accent-hover: #C63712;
-  --accent-soft: rgba(230, 72, 30, 0.1);
-
-  --teal: #0F766E;
-  --teal-soft: rgba(15, 118, 110, 0.12);
-
-  --danger: #B91C1C;
-  --danger-soft: rgba(185, 28, 28, 0.1);
-
-  --shadow-sm: 0 2px 8px rgba(11, 20, 36, 0.05);
-  --shadow-md: 0 12px 28px rgba(11, 20, 36, 0.08);
-  --shadow-lg: 0 20px 50px rgba(11, 20, 36, 0.18);
-
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-
-  --max-w: 1180px;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-[data-theme="dark"] {
   --bg-canvas: #09101C;
   --bg-surface: #121D2F;
   --bg-subtle: #1A2840;
@@ -69,6 +32,43 @@
   --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
   --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.35);
   --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  --max-w: 1180px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="light"] {
+  --bg-canvas: #F4F7FB;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #E9EFF6;
+  --bg-nav: rgba(255, 255, 255, 0.94);
+  --bg-hero: #0B1424;
+
+  --text-main: #0B1424;
+  --text-muted: #475569;
+  --text-soft: #64748B;
+  --text-on-dark: #F8FAFC;
+
+  --border: #D5DFEB;
+  --border-strong: #B6C5D8;
+
+  --accent: #E6481E;
+  --accent-hover: #C63712;
+  --accent-soft: rgba(230, 72, 30, 0.1);
+
+  --teal: #0F766E;
+  --teal-soft: rgba(15, 118, 110, 0.12);
+
+  --danger: #B91C1C;
+  --danger-soft: rgba(185, 28, 28, 0.1);
+
+  --shadow-sm: 0 2px 8px rgba(11, 20, 36, 0.05);
+  --shadow-md: 0 12px 28px rgba(11, 20, 36, 0.08);
+  --shadow-lg: 0 20px 50px rgba(11, 20, 36, 0.18);
 }
 
 /* Reset & Base */
@@ -1271,6 +1271,149 @@ button {
 
 .equal-credit a:hover {
   color: var(--accent);
+}
+
+.designer-credit {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.designer-credit strong {
+  color: var(--text-main);
+  font-weight: 800;
+}
+
+/* =========================================================
+   Learned Sports Drills History Table & Recent Strip
+   ========================================================= */
+.history-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.history-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.history-table-wrap {
+  overflow-x: auto;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.history-table th,
+.history-table td {
+  text-align: left;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.history-table th {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.history-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.history-table tbody tr:hover {
+  background: var(--bg-subtle);
+}
+
+.history-empty {
+  padding: 2rem 1.25rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.history-remove-btn {
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-soft);
+  border-radius: var(--radius-sm);
+  padding: 0.25rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.history-remove-btn:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.recent-history-box {
+  margin-top: 1.5rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.recent-history-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.recent-history-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.recent-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.recent-history-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+
+.recent-history-item strong {
+  color: var(--text-main);
+}
+
+.recent-history-meta {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
 }
 
 /* =========================================================

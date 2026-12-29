@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Drills &amp; Progress Tracker – PlaySmart Sports Training Hub</title>
   <meta name="description" content="Step-by-step sports drills with diagrams, repetitions, practice durations, timers, warm-up exercises, safety tips, and localStorage progress tracking.">
   <link rel="stylesheet" href="style.css">
-  <script>try{var t=JSON.parse(localStorage.getItem('playsmart_theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  <script>try{var t=JSON.parse(localStorage.getItem('playsmart_theme'));if(t==='light')document.documentElement.setAttribute('data-theme','light');else document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 </head>
 <body>
   <header class="site-header">
@@ -82,7 +82,7 @@
           </div>
         </div>
 
-        <div class="snapshot-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+        <div class="snapshot-grid">
           <div class="stat-tile">
             <div class="stat-label">Drills Completed</div>
             <div class="stat-value" id="tracker-count">0 / 18</div>
@@ -95,6 +95,10 @@
           <div class="stat-tile">
             <div class="stat-label">Minutes Logged</div>
             <div class="stat-value" id="tracker-mins">0 min</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Sessions Logged</div>
+            <div class="stat-value" id="tracker-sessions">0</div>
           </div>
         </div>
       </div>
@@ -140,6 +144,56 @@
         </div>
 
         <div class="grid-2" id="drills-grid"></div>
+      </div>
+    </section>
+
+    <!-- Learned Sports Drills History -->
+    <section class="section reveal" id="learned-history" style="padding-top:1rem;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Training Logbook</div>
+            <h2>Learned Sports Drills History</h2>
+            <p>Every drill you mark complete is saved chronologically with date, time, level, duration, and reps.</p>
+          </div>
+        </div>
+
+        <div class="history-card">
+          <div class="history-toolbar">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+              <label class="sr-only" for="history-sport-filter">Filter history by sport</label>
+              <select class="field-select" id="history-sport-filter">
+                <option value="all">All Sports</option>
+                <option value="Badminton">Badminton</option>
+                <option value="Chess">Chess</option>
+                <option value="Table Tennis">Table Tennis</option>
+                <option value="Carrom">Carrom</option>
+                <option value="Cricket">Cricket</option>
+                <option value="Football">Football</option>
+                <option value="Basketball">Basketball</option>
+                <option value="Volleyball">Volleyball</option>
+              </select>
+              <span class="meta-line tabular" id="history-count">0 sessions · 0 min logged</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="history-clear-btn">Clear History</button>
+          </div>
+
+          <div class="history-table-wrap">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Date &amp; Time</th>
+                  <th>Sport</th>
+                  <th>Drill</th>
+                  <th>Level</th>
+                  <th>Duration &amp; Reps</th>
+                  <th style="text-align:right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -204,6 +258,7 @@
         </div>
         <div style="font-size:0.82rem;color:var(--text-soft);">© PlaySmart Sports Hub · Pure HTML, CSS &amp; JavaScript</div>
       </div>
+      <div class="designer-credit">Designed by <strong>K. Lakshmi Pranav</strong></div>
     </div>
   </footer>
 

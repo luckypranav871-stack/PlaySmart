@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Indoor Sports – PlaySmart Sports Training Hub</title>
   <meta name="description" content="Complete indoor sports training guides for Badminton, Chess, Table Tennis, and Carrom with equipment lists and Beginner to Advanced levels.">
   <link rel="stylesheet" href="style.css">
-  <script>try{var t=JSON.parse(localStorage.getItem('playsmart_theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  <script>try{var t=JSON.parse(localStorage.getItem('playsmart_theme'));if(t==='light')document.documentElement.setAttribute('data-theme','light');else document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 </head>
 <body>
   <header class="site-header">
@@ -82,19 +82,7 @@
         <article class="sport-guide reveal" id="badminton" data-level-group>
           <div class="sport-guide-grid">
             <div class="sport-guide-visual">
-              <svg viewBox="0 0 420 340" aria-hidden="true">
-                <rect width="420" height="340" fill="#0F4C5C"/>
-                <rect x="34" y="34" width="352" height="272" fill="#136F75" stroke="#FFFFFF" stroke-width="3"/>
-                <line x1="210" y1="34" x2="210" y2="306" stroke="#FFFFFF" stroke-width="2.5"/>
-                <line x1="34" y1="170" x2="386" y2="170" stroke="rgba(255,255,255,0.65)" stroke-dasharray="7 5" stroke-width="2"/>
-                <line x1="210" y1="170" x2="328" y2="76" stroke="#FDE047" stroke-width="3"/>
-                <line x1="210" y1="170" x2="92" y2="256" stroke="#FFFFFF" stroke-width="2.2" stroke-dasharray="5 4"/>
-                <circle cx="210" cy="170" r="10" fill="#E6481E" stroke="#FFFFFF" stroke-width="2.5"/>
-                <g transform="translate(328,76) rotate(-30)">
-                  <path d="M-20 -12 L4 -6 L4 6 L-20 12 Z" fill="#FFFFFF"/>
-                  <circle cx="10" cy="0" r="7" fill="#FF6338"/>
-                </g>
-              </svg>
+              <img src="assets/badminton.jpg" alt="Badminton player preparing an overhead shot on an indoor court">
             </div>
             <div class="sport-guide-content">
               <div class="meta-line">Indoor · Singles &amp; Doubles · Court Agility</div>
@@ -208,16 +196,7 @@
         <article class="sport-guide reveal" id="table-tennis" data-level-group>
           <div class="sport-guide-grid">
             <div class="sport-guide-visual">
-              <svg viewBox="0 0 420 340" aria-hidden="true">
-                <rect width="420" height="340" fill="#0F172A"/>
-                <rect x="34" y="64" width="352" height="212" rx="6" fill="#1E40AF" stroke="#FFFFFF" stroke-width="3"/>
-                <line x1="34" y1="170" x2="386" y2="170" stroke="rgba(255,255,255,0.7)" stroke-width="2"/>
-                <line x1="210" y1="54" x2="210" y2="286" stroke="#E2E8F0" stroke-width="6"/>
-                <path d="M84 220 Q210 68 332 132" fill="none" stroke="#FDE047" stroke-width="3.5" stroke-dasharray="7 5"/>
-                <circle cx="122" cy="140" r="24" fill="#E6481E" stroke="#FFFFFF" stroke-width="2"/>
-                <rect x="115" y="162" width="14" height="34" rx="4" fill="#D6B180" stroke="#0B1424" stroke-width="2"/>
-                <circle cx="332" cy="132" r="10" fill="#FFFFFF" stroke="#0B1424" stroke-width="2"/>
-              </svg>
+              <img src="assets/table-tennis.jpg" alt="Table tennis paddle, ball, and net on a blue indoor table">
             </div>
             <div class="sport-guide-content">
               <div class="meta-line">Indoor · High-Speed Reflex · Spin Control</div>
@@ -274,20 +253,7 @@
         <article class="sport-guide reveal" id="carrom" data-level-group>
           <div class="sport-guide-grid">
             <div class="sport-guide-visual">
-              <svg viewBox="0 0 420 340" aria-hidden="true">
-                <rect width="420" height="340" fill="#3B2314"/>
-                <rect x="64" y="24" width="292" height="292" rx="10" fill="#E9D1A6" stroke="#6B3E26" stroke-width="14"/>
-                <circle cx="94" cy="54" r="18" fill="#1E293B"/>
-                <circle cx="326" cy="54" r="18" fill="#1E293B"/>
-                <circle cx="94" cy="286" r="18" fill="#1E293B"/>
-                <circle cx="326" cy="286" r="18" fill="#1E293B"/>
-                <circle cx="210" cy="170" r="36" fill="none" stroke="#B91C1C" stroke-width="2.5"/>
-                <circle cx="210" cy="170" r="12" fill="#B91C1C"/>
-                <circle cx="192" cy="156" r="10" fill="#FFFFFF" stroke="#0B1424" stroke-width="1.5"/>
-                <circle cx="228" cy="184" r="10" fill="#1E293B"/>
-                <line x1="156" y1="258" x2="314" y2="66" stroke="#0F766E" stroke-width="3" stroke-dasharray="6 4"/>
-                <circle cx="156" cy="258" r="12" fill="#FFFFFF" stroke="#0B1424" stroke-width="2"/>
-              </svg>
+              <img src="assets/carrom.jpg" alt="Wooden carrom board with striker and red, white, and black coins">
             </div>
             <div class="sport-guide-content">
               <div class="meta-line">Indoor · Precision Board Sport · Angles &amp; Touch</div>
@@ -375,6 +341,7 @@
         </div>
         <div style="font-size:0.82rem;color:var(--text-soft);">© PlaySmart Sports Hub · Pure HTML, CSS &amp; JavaScript</div>
       </div>
+      <div class="designer-credit">Designed by <strong>K. Lakshmi Pranav</strong></div>
     </div>
   </footer>
 
