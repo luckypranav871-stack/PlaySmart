@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlaySmart – Your Personal Sports Training Hub</title>
+  <meta name="description" content="PlaySmart – Your Personal Sports Training Hub. Indoor and outdoor sports guides, step-by-step drills, interactive quiz, and practice progress tracker.">
+  <meta property="og:title" content="PlaySmart – Your Personal Sports Training Hub">
+  <meta property="og:description" content="Structured Beginner, Intermediate, and Advanced sports coaching for CMR School, Kundapally and Oroindia.com.">
+  <link rel="stylesheet" href="style.css">
+  <script>try{var t=JSON.parse(localStorage.getItem('playsmart_theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="index.html">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M9 17.5L14 7l5 10.5M10.8 14.5h6.4" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Play<span class="brand-accent">Smart</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="indoor.html">Indoor</a>
+        <a href="outdoor.html">Outdoor</a>
+        <a href="drills.html">Drills</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="about.html">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn desktop-only" data-theme-toggle aria-label="Switch theme"></button>
+        <button type="button" class="btn btn-primary btn-sm desktop-only" data-auth-open>Sign Up</button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <nav aria-label="Mobile navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="indoor.html">Indoor Sports</a>
+        <a href="outdoor.html">Outdoor Sports</a>
+        <a href="drills.html">Drills &amp; Tracker</a>
+        <a href="quiz.html">Interactive Quiz</a>
+        <a href="about.html">About &amp; Credits</a>
+      </nav>
+      <div class="mobile-drawer-actions">
+        <button type="button" class="icon-btn" data-theme-toggle style="flex:1;"></button>
+        <button type="button" class="btn btn-primary btn-sm" data-auth-open style="flex:1;">Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <img class="hero-bg" src="assets/hero-stadium.jpg" alt="Modern multi-sport stadium field and running track at golden hour">
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-kicker">PlaySmart Training Hub · Beginner to Advanced</div>
+          <h1>Your Personal Sports Training Hub</h1>
+          <p>Build real match skills across Indoor and Outdoor sports with clear equipment guides, progressive training levels, step-by-step drills, warm-up routines, and live practice tracking.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="drills.html">Start Practice Drills</a>
+            <a class="btn btn-ghost-dark" href="quiz.html">Take Sports Quiz</a>
+            <button type="button" class="btn btn-ghost-dark" data-auth-open>Join PlaySmart</button>
+          </div>
+          <div class="hero-meta-strip">
+            <div><strong class="tabular">8+</strong><span>Core Sports Guides</span></div>
+            <div><strong class="tabular">3 Levels</strong><span>Beginner · Inter · Pro</span></div>
+            <div><strong class="tabular">18 Drills</strong><span>Timed Step-by-Step</span></div>
+            <div><strong class="tabular">12 Qs</strong><span>Interactive Quiz</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Equal Prominence Credit Strip -->
+    <div class="partner-strip">
+      <div class="container partner-strip-inner">
+        <span>CMR School, Kundapally</span>
+        <span class="partner-sep" aria-hidden="true">×</span>
+        <span>Powered by <a href="https://oroindia.com" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;">Oroindia.com</a></span>
+      </div>
+    </div>
+
+    <!-- Personal Progress Snapshot (localStorage live counters) -->
+    <section class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Personal Dashboard</div>
+            <h2>Your Saved Training Progress</h2>
+            <p id="home-user-greeting">Track your daily practice, save quiz scores, and build athletic consistency.</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="drills.html">Open Tracker →</a>
+        </div>
+
+        <div class="snapshot-grid">
+          <div class="stat-tile">
+            <div class="stat-label">Drills Completed</div>
+            <div class="stat-value" id="snap-drills">0 / 18</div>
+            <div class="stat-sub">Saved automatically</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Overall Completion</div>
+            <div class="stat-value" id="snap-pct">0%</div>
+            <div class="progress-track" style="margin-top:0.55rem;"><div class="progress-fill" id="snap-bar"></div></div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Practice Time Logged</div>
+            <div class="stat-value" id="snap-mins">0 min</div>
+            <div class="stat-sub">Across all levels</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Best Quiz Score</div>
+            <div class="stat-value" id="snap-quiz">—</div>
+            <div class="stat-sub"><a href="quiz.html" style="color:var(--accent);font-weight:700;">Challenge yourself →</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Arenas: Indoor vs Outdoor -->
+    <section class="section section-alt reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Explore Categories</div>
+            <h2>Indoor &amp; Outdoor Sports</h2>
+            <p>Jump straight into court, board, field, or pitch training tailored to every skill level.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <a class="arena-card" href="indoor.html">
+            <img src="assets/indoor-arena.jpg" alt="Indoor maple wood sports court arena">
+            <div class="arena-card-overlay" aria-hidden="true"></div>
+            <div class="arena-card-body">
+              <div class="arena-card-meta">4 Guides · Court &amp; Board Precision</div>
+              <h3>Indoor Sports →</h3>
+              <p>Badminton, Chess, Table Tennis, and Carrom with footwork plans, equipment lists, and tactics.</p>
+            </div>
+          </a>
+
+          <a class="arena-card" href="outdoor.html">
+            <img src="assets/outdoor-field.jpg" alt="Sunlit outdoor stadium grass sports field">
+            <div class="arena-card-overlay" aria-hidden="true"></div>
+            <div class="arena-card-body">
+              <div class="arena-card-meta">4 Guides · Field, Pitch &amp; Team Play</div>
+              <h3>Outdoor Sports →</h3>
+              <p>Cricket, Football, Basketball, and Volleyball with drills, rules, and match endurance guidance.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Sports Grid -->
+    <section class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Featured Tracks</div>
+            <h2>Popular Sports to Train Today</h2>
+            <p>Each sport covers gear essentials, skill progression, and three structured coaching levels.</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="drills.html">Browse All Drills →</a>
+        </div>
+
+        <div class="grid-3">
+          <a class="sport-card" href="outdoor.html#cricket">
+            <div class="sport-card-media">
+              <img src="assets/cricket.jpg" alt="Cricket batter executing a classic forward defense on turf pitch">
+            </div>
+            <div class="sport-card-body">
+              <div class="meta-line">Outdoor · 3 Levels · Batting &amp; Bowling</div>
+              <h3>Cricket</h3>
+              <p>Head stillness, forward defense, fourth-stump channel bowling, and high-pressure run chases.</p>
+              <span class="card-footer-link">Open Cricket Guide →</span>
+            </div>
+          </a>
+
+          <a class="sport-card" href="outdoor.html#football">
+            <div class="sport-card-media">
+              <img src="assets/football.jpg" alt="Football player cushioning a soccer ball cleanly on morning grass">
+            </div>
+            <div class="sport-card-body">
+              <div class="meta-line">Outdoor · 3 Levels · Control &amp; Tactics</div>
+              <h3>Football</h3>
+              <p>Inside-foot first touch, 4v2 rondo passing triangles, wing transitions, and composed finishing.</p>
+              <span class="card-footer-link">Open Football Guide →</span>
+            </div>
+          </a>
+
+          <a class="sport-card" href="indoor.html#chess">
+            <div class="sport-card-media">
+              <img src="assets/chess.jpg" alt="Classic wooden tournament chess board with carved Staunton pieces">
+            </div>
+            <div class="sport-card-body">
+              <div class="meta-line">Indoor · 3 Levels · Strategy &amp; Tactics</div>
+              <h3>Chess</h3>
+              <p>8×8 setup, legal piece jumps, forks and pins, opening principles, and rook endgame opposition.</p>
+              <span class="card-footer-link">Open Chess Guide →</span>
+            </div>
+          </a>
+
+          <a class="sport-card" href="indoor.html#badminton">
+            <div class="sport-card-media">
+              <svg viewBox="0 0 400 250" aria-hidden="true">
+                <rect width="400" height="250" fill="#0F4C5C"/>
+                <rect x="44" y="28" width="312" height="194" fill="#136F75" stroke="#FFFFFF" stroke-width="3"/>
+                <line x1="200" y1="28" x2="200" y2="222" stroke="#FFFFFF" stroke-width="2.5"/>
+                <line x1="44" y1="125" x2="356" y2="125" stroke="rgba(255,255,255,0.6)" stroke-dasharray="6 4"/>
+                <g transform="translate(200,125) rotate(-32)">
+                  <path d="M-28 -16 L6 -8 L6 8 L-28 16 Z" fill="#FFFFFF" stroke="#0B1424" stroke-width="2"/>
+                  <circle cx="14" cy="0" r="10" fill="#FF6338" stroke="#FFFFFF" stroke-width="2"/>
+                </g>
+              </svg>
+            </div>
+            <div class="sport-card-body">
+              <div class="meta-line">Indoor · 3 Levels · Speed &amp; Overhead</div>
+              <h3>Badminton</h3>
+              <p>Six-corner shadow footwork, deep baseline clears, crisp net drops, and jump-smash timing.</p>
+              <span class="card-footer-link">Open Badminton Guide →</span>
+            </div>
+          </a>
+
+          <a class="sport-card" href="outdoor.html#basketball">
+            <div class="sport-card-media">
+              <svg viewBox="0 0 400 250" aria-hidden="true">
+                <rect width="400" height="250" fill="#7A4420"/>
+                <rect x="28" y="24" width="344" height="202" fill="#A96432" stroke="#FFFFFF" stroke-width="3"/>
+                <rect x="135" y="24" width="130" height="96" fill="rgba(11,20,36,0.28)" stroke="#FFFFFF" stroke-width="2.5"/>
+                <circle cx="200" cy="120" r="34" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+                <circle cx="200" cy="172" r="24" fill="#E6481E" stroke="#0B1424" stroke-width="2.5"/>
+                <path d="M176 172h48M200 148v48" stroke="#0B1424" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="sport-card-body">
+              <div class="meta-line">Outdoor &amp; Indoor · 3 Levels · Court IQ</div>
+              <h3>Basketball</h3>
+              <p>Eyes-up dribbling, B.E.E.F. shooting arc, defensive slides, and smart pick-and-roll reads.</p>
+              <span class="card-footer-link">Open Basketball Guide →</span>
+            </div>
+          </a>
+
+          <a class="sport-card" href="indoor.html#table-tennis">
+            <div class="sport-card-media">
+              <svg viewBox="0 0 400 250" aria-hidden="true">
+                <rect width="400" height="250" fill="#0F172A"/>
+                <rect x="44" y="42" width="312" height="166" rx="4" fill="#1E40AF" stroke="#FFFFFF" stroke-width="3"/>
+                <line x1="200" y1="34" x2="200" y2="216" stroke="#E2E8F0" stroke-width="5"/>
+                <line x1="44" y1="125" x2="356" y2="125" stroke="rgba(255,255,255,0.7)" stroke-width="2"/>
+                <circle cx="136" cy="96" r="22" fill="#E6481E" stroke="#FFFFFF" stroke-width="2"/>
+                <rect x="129" y="116" width="14" height="32" rx="4" fill="#D6B180" stroke="#0B1424" stroke-width="2"/>
+                <circle cx="286" cy="86" r="9" fill="#FFFFFF" stroke="#0B1424" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="sport-card-body">
+              <div class="meta-line">Indoor · 3 Levels · Spin &amp; Reflex</div>
+              <h3>Table Tennis</h3>
+              <p>Balanced ready stance, forehand drive rallies, short backspin serves, and third-ball attacks.</p>
+              <span class="card-footer-link">Open Table Tennis Guide →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Training Method 3-Step Strip -->
+    <section class="section section-alt reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">How It Works</div>
+            <h2>Train Smarter in Three Steps</h2>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="stat-tile">
+            <div class="meta-line">01. Foundation</div>
+            <h3 style="margin:0.4rem 0 0.5rem;font-size:1.35rem;font-weight:800;">Pick Sport &amp; Level</h3>
+            <p style="margin:0;color:var(--text-muted);font-size:0.93rem;">Check equipment requirements and start at Beginner, Intermediate, or Advanced training intensity.</p>
+          </div>
+          <div class="stat-tile">
+            <div class="meta-line">02. Execution</div>
+            <h3 style="margin:0.4rem 0 0.5rem;font-size:1.35rem;font-weight:800;">Run Timed Drills</h3>
+            <p style="margin:0;color:var(--text-muted);font-size:0.93rem;">Complete warm-up checklists, follow step-by-step court diagrams, and check off drills to track time.</p>
+          </div>
+          <div class="stat-tile">
+            <div class="meta-line">03. Mastery</div>
+            <h3 style="margin:0.4rem 0 0.5rem;font-size:1.35rem;font-weight:800;">Test Your Knowledge</h3>
+            <p style="margin:0;color:var(--text-muted);font-size:0.93rem;">Take the interactive quiz on rules, tactics, and safety to verify readiness and save your best score.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand-mark" href="index.html">
+            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="2.5"/>
+              <path d="M9 17.5L14 7l5 10.5M10.8 14.5h6.4" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Play<span class="brand-accent">Smart</span></span>
+          </a>
+          <p style="margin:0.55rem 0 0;font-size:0.88rem;color:var(--text-muted);max-width:34ch;">Your Personal Sports Training Hub for structured indoor and outdoor athletic growth.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="indoor.html">Indoor</a>
+          <a href="outdoor.html">Outdoor</a>
+          <a href="drills.html">Drills</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="about.html">About</a>
+        </nav>
+      </div>
+
+      <div class="footer-credit-bar">
+        <div class="equal-credit">
+          <span>CMR School, Kundapally</span>
+          <span class="partner-sep" aria-hidden="true">|</span>
+          <span>Powered by <a href="https://oroindia.com" target="_blank" rel="noopener noreferrer">Oroindia.com</a></span>
+        </div>
+        <div style="font-size:0.82rem;color:var(--text-soft);">© PlaySmart Sports Hub · Pure HTML, CSS &amp; JavaScript</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

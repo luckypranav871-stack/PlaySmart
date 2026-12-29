@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Indoor Sports – PlaySmart Sports Training Hub</title>
+  <meta name="description" content="Complete indoor sports training guides for Badminton, Chess, Table Tennis, and Carrom with equipment lists and Beginner to Advanced levels.">
+  <link rel="stylesheet" href="style.css">
+  <script>try{var t=JSON.parse(localStorage.getItem('playsmart_theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="index.html">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M9 17.5L14 7l5 10.5M10.8 14.5h6.4" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Play<span class="brand-accent">Smart</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="indoor.html" class="active">Indoor</a>
+        <a href="outdoor.html">Outdoor</a>
+        <a href="drills.html">Drills</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="about.html">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn desktop-only" data-theme-toggle aria-label="Switch theme"></button>
+        <button type="button" class="btn btn-primary btn-sm desktop-only" data-auth-open>Sign Up</button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <nav aria-label="Mobile navigation">
+        <a href="index.html">Home</a>
+        <a href="indoor.html" class="active">Indoor Sports</a>
+        <a href="outdoor.html">Outdoor Sports</a>
+        <a href="drills.html">Drills &amp; Tracker</a>
+        <a href="quiz.html">Interactive Quiz</a>
+        <a href="about.html">About &amp; Credits</a>
+      </nav>
+      <div class="mobile-drawer-actions">
+        <button type="button" class="icon-btn" data-theme-toggle style="flex:1;"></button>
+        <button type="button" class="btn btn-primary btn-sm" data-auth-open style="flex:1;">Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <img class="hero-bg" src="assets/indoor-arena.jpg" alt="Indoor wooden court sports arena">
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container page-hero-inner">
+        <div class="hero-kicker">Indoor Arena &amp; Mind Sports</div>
+        <h1>Indoor Sports Training Guides</h1>
+        <p>Sharpen lightning footwork, precision touch, spin mastery, and tactical focus across Badminton, Chess, Table Tennis, and Carrom.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Quick Filter Bar -->
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:2rem;">
+          <div class="tabs-bar" role="tablist" aria-label="Filter indoor sports">
+            <button type="button" class="tab-btn active" data-sport-jump="all">All Indoor (4)</button>
+            <button type="button" class="tab-btn" data-sport-jump="badminton">Badminton</button>
+            <button type="button" class="tab-btn" data-sport-jump="chess">Chess</button>
+            <button type="button" class="tab-btn" data-sport-jump="table-tennis">Table Tennis</button>
+            <button type="button" class="tab-btn" data-sport-jump="carrom">Carrom</button>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="drills.html?category=indoor">Indoor Drills Only →</a>
+        </div>
+
+        <!-- 1. BADMINTON -->
+        <article class="sport-guide reveal" id="badminton" data-level-group>
+          <div class="sport-guide-grid">
+            <div class="sport-guide-visual">
+              <svg viewBox="0 0 420 340" aria-hidden="true">
+                <rect width="420" height="340" fill="#0F4C5C"/>
+                <rect x="34" y="34" width="352" height="272" fill="#136F75" stroke="#FFFFFF" stroke-width="3"/>
+                <line x1="210" y1="34" x2="210" y2="306" stroke="#FFFFFF" stroke-width="2.5"/>
+                <line x1="34" y1="170" x2="386" y2="170" stroke="rgba(255,255,255,0.65)" stroke-dasharray="7 5" stroke-width="2"/>
+                <line x1="210" y1="170" x2="328" y2="76" stroke="#FDE047" stroke-width="3"/>
+                <line x1="210" y1="170" x2="92" y2="256" stroke="#FFFFFF" stroke-width="2.2" stroke-dasharray="5 4"/>
+                <circle cx="210" cy="170" r="10" fill="#E6481E" stroke="#FFFFFF" stroke-width="2.5"/>
+                <g transform="translate(328,76) rotate(-30)">
+                  <path d="M-20 -12 L4 -6 L4 6 L-20 12 Z" fill="#FFFFFF"/>
+                  <circle cx="10" cy="0" r="7" fill="#FF6338"/>
+                </g>
+              </svg>
+            </div>
+            <div class="sport-guide-content">
+              <div class="meta-line">Indoor · Singles &amp; Doubles · Court Agility</div>
+              <h2>Badminton</h2>
+              <p>Fastest racket sport in the world—master relaxed grips, six-corner recovery, deceptive drops, and steep smashes.</p>
+
+              <div class="sport-facts">
+                <div>
+                  <h4>Equipment Required</h4>
+                  <ul>
+                    <li>Lightweight graphite/alloy racket</li>
+                    <li>Feather or nylon shuttlecocks</li>
+                    <li>Non-marking indoor court shoes</li>
+                    <li>Overgrip tape &amp; sweat towel</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Core Skill Focus</h4>
+                  <ul>
+                    <li>Forehand &amp; backhand thumb grips</li>
+                    <li>Split-step center-T recovery</li>
+                    <li>High overhead clear &amp; drop timing</li>
+                    <li>Flat net kills &amp; quick drives</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div style="margin-top:1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+                <div class="tabs-bar" role="tablist" aria-label="Badminton training level">
+                  <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-level-tab="beg">Beginner</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-level-tab="int">Intermediate</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-level-tab="adv">Advanced</button>
+                </div>
+                <a class="btn btn-primary btn-sm" href="drills.html?sport=Badminton">Open Badminton Drills</a>
+              </div>
+
+              <div class="level-panel active" data-level-panel="beg">
+                <div class="level-panel-meta">Beginner · 30–40 min / session</div>
+                <p>Practice the relaxed shake-hands grip, high backhand thumb switch, short underarm serve, and six-corner shadow footwork returning cleanly to the center T every rep.</p>
+              </div>
+              <div class="level-panel" data-level-panel="int">
+                <div class="level-panel-meta">Intermediate · 50–60 min / session</div>
+                <p>Build 20-shot overhead clear consistency to the back tramline, pair deep clears with tight net drops, and drill rapid flat drive exchanges at chest height.</p>
+              </div>
+              <div class="level-panel" data-level-panel="adv">
+                <div class="level-panel-meta">Advanced · 75–90 min / session</div>
+                <p>Train jump-smash-to-net-kill sequences, deceptive reverse slices, backhand overhead recovery clears, and high-heart-rate multi-shuttle rally intervals.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. CHESS -->
+        <article class="sport-guide reveal" id="chess" data-level-group>
+          <div class="sport-guide-grid">
+            <div class="sport-guide-visual">
+              <img src="assets/chess.jpg" alt="Wooden tournament chess board and carved Staunton pieces">
+            </div>
+            <div class="sport-guide-content">
+              <div class="meta-line">Indoor · Mind Sport · 64 Squares</div>
+              <h2>Chess</h2>
+              <p>Develop deep calculation, calm decision making, pattern memory, and winning endgame discipline from Day 1 setup to tournament games.</p>
+
+              <div class="sport-facts">
+                <div>
+                  <h4>Equipment Required</h4>
+                  <ul>
+                    <li>8×8 roll-up or wooden chess board</li>
+                    <li>Staunton tournament piece set</li>
+                    <li>Digital chess clock (optional)</li>
+                    <li>Notebook for game notation</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Core Skill Focus</h4>
+                  <ul>
+                    <li>Board orientation &amp; piece movements</li>
+                    <li>Center control &amp; early castling</li>
+                    <li>Forks, pins, skewers &amp; discovered checks</li>
+                    <li>King opposition &amp; Rook endgames</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div style="margin-top:1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+                <div class="tabs-bar" role="tablist" aria-label="Chess training level">
+                  <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-level-tab="beg">Beginner</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-level-tab="int">Intermediate</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-level-tab="adv">Advanced</button>
+                </div>
+                <a class="btn btn-primary btn-sm" href="drills.html?sport=Chess">Open Chess Drills</a>
+              </div>
+
+              <div class="level-panel active" data-level-panel="beg">
+                <div class="level-panel-meta">Beginner · 30–45 min / session</div>
+                <p>Start with 64 squares (h1 light square), Pawn diagonal captures, Knight L-jumps, Rook/Bishop sightlines, Queen safety, castling rules, and the two-Rook ladder mate.</p>
+              </div>
+              <div class="level-panel" data-level-panel="int">
+                <div class="level-panel-meta">Intermediate · 45–60 min / session</div>
+                <p>Drill tactical checks-captures-threats every turn, master Italian &amp; London opening principles, spot Knight forks and absolute pins, and cut down hanging pieces.</p>
+              </div>
+              <div class="level-panel" data-level-panel="adv">
+                <div class="level-panel-meta">Advanced · 60–90 min / session</div>
+                <p>Study prophylaxis, knight outposts, Rook invasion on the 7th rank, King-and-Pawn direct opposition, Lucena/Philidor bridges, and 20/50/30 clock pacing.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. TABLE TENNIS -->
+        <article class="sport-guide reveal" id="table-tennis" data-level-group>
+          <div class="sport-guide-grid">
+            <div class="sport-guide-visual">
+              <svg viewBox="0 0 420 340" aria-hidden="true">
+                <rect width="420" height="340" fill="#0F172A"/>
+                <rect x="34" y="64" width="352" height="212" rx="6" fill="#1E40AF" stroke="#FFFFFF" stroke-width="3"/>
+                <line x1="34" y1="170" x2="386" y2="170" stroke="rgba(255,255,255,0.7)" stroke-width="2"/>
+                <line x1="210" y1="54" x2="210" y2="286" stroke="#E2E8F0" stroke-width="6"/>
+                <path d="M84 220 Q210 68 332 132" fill="none" stroke="#FDE047" stroke-width="3.5" stroke-dasharray="7 5"/>
+                <circle cx="122" cy="140" r="24" fill="#E6481E" stroke="#FFFFFF" stroke-width="2"/>
+                <rect x="115" y="162" width="14" height="34" rx="4" fill="#D6B180" stroke="#0B1424" stroke-width="2"/>
+                <circle cx="332" cy="132" r="10" fill="#FFFFFF" stroke="#0B1424" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="sport-guide-content">
+              <div class="meta-line">Indoor · High-Speed Reflex · Spin Control</div>
+              <h2>Table Tennis</h2>
+              <p>Razor-sharp reflexes and spin mastery played at close quarters—build rhythmic drives, deceptive serves, and explosive third-ball attacks.</p>
+
+              <div class="sport-facts">
+                <div>
+                  <h4>Equipment Required</h4>
+                  <ul>
+                    <li>Shakehand or penhold rubber paddle</li>
+                    <li>40+ ABS 3-star training balls</li>
+                    <li>Standard 9×5 ft table &amp; net</li>
+                    <li>Flexible low-profile court shoes</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Core Skill Focus</h4>
+                  <ul>
+                    <li>Balanced low ready stance</li>
+                    <li>Forehand &amp; backhand drive angle</li>
+                    <li>Short backspin &amp; sidespin serves</li>
+                    <li>Reading opponent paddle tilt</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div style="margin-top:1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+                <div class="tabs-bar" role="tablist" aria-label="Table Tennis training level">
+                  <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-level-tab="beg">Beginner</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-level-tab="int">Intermediate</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-level-tab="adv">Advanced</button>
+                </div>
+                <a class="btn btn-primary btn-sm" href="drills.html?sport=Table%20Tennis">Open Table Tennis Drills</a>
+              </div>
+
+              <div class="level-panel active" data-level-panel="beg">
+                <div class="level-panel-meta">Beginner · 30 min / session</div>
+                <p>Practice controlled ball bouncing, relaxed forehand/backhand drive rallies across 30 consecutive shots, and simple legal open-palm serves.</p>
+              </div>
+              <div class="level-panel" data-level-panel="int">
+                <div class="level-panel-meta">Intermediate · 45–60 min / session</div>
+                <p>Add short backspin serves bouncing twice on the far half, push-to-topspin loop transitions, and quick lateral side-step footwork drills.</p>
+              </div>
+              <div class="level-panel" data-level-panel="adv">
+                <div class="level-panel-meta">Advanced · 60–90 min / session</div>
+                <p>Master serve-plus-third-ball attacks, counter-looping away from the table, disguised pendulum serves, and sharp 11-point deuce match simulations.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. CARROM -->
+        <article class="sport-guide reveal" id="carrom" data-level-group>
+          <div class="sport-guide-grid">
+            <div class="sport-guide-visual">
+              <svg viewBox="0 0 420 340" aria-hidden="true">
+                <rect width="420" height="340" fill="#3B2314"/>
+                <rect x="64" y="24" width="292" height="292" rx="10" fill="#E9D1A6" stroke="#6B3E26" stroke-width="14"/>
+                <circle cx="94" cy="54" r="18" fill="#1E293B"/>
+                <circle cx="326" cy="54" r="18" fill="#1E293B"/>
+                <circle cx="94" cy="286" r="18" fill="#1E293B"/>
+                <circle cx="326" cy="286" r="18" fill="#1E293B"/>
+                <circle cx="210" cy="170" r="36" fill="none" stroke="#B91C1C" stroke-width="2.5"/>
+                <circle cx="210" cy="170" r="12" fill="#B91C1C"/>
+                <circle cx="192" cy="156" r="10" fill="#FFFFFF" stroke="#0B1424" stroke-width="1.5"/>
+                <circle cx="228" cy="184" r="10" fill="#1E293B"/>
+                <line x1="156" y1="258" x2="314" y2="66" stroke="#0F766E" stroke-width="3" stroke-dasharray="6 4"/>
+                <circle cx="156" cy="258" r="12" fill="#FFFFFF" stroke="#0B1424" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="sport-guide-content">
+              <div class="meta-line">Indoor · Precision Board Sport · Angles &amp; Touch</div>
+              <h2>Carrom</h2>
+              <p>Geometry, fingertip touch, and calm composure—master straight cuts, rebounds, double touches, and strategic red-queen covers.</p>
+
+              <div class="sport-facts">
+                <div>
+                  <h4>Equipment Required</h4>
+                  <ul>
+                    <li>Smooth plywood tournament Carrom board</li>
+                    <li>9 white, 9 black, 1 red coin set</li>
+                    <li>Balanced acrylic striker</li>
+                    <li>Micro-fine boric/carrom powder</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Core Skill Focus</h4>
+                  <ul>
+                    <li>Stable baseline palm &amp; finger lock</li>
+                    <li>Straight flick &amp; cut-angle visualization</li>
+                    <li>Controlled rebound &amp; back-shot touch</li>
+                    <li>Smart defensive blocking &amp; queen cover</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div style="margin-top:1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+                <div class="tabs-bar" role="tablist" aria-label="Carrom training level">
+                  <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-level-tab="beg">Beginner</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-level-tab="int">Intermediate</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-level-tab="adv">Advanced</button>
+                </div>
+                <a class="btn btn-primary btn-sm" href="drills.html?sport=Carrom">Open Carrom Drills</a>
+              </div>
+
+              <div class="level-panel active" data-level-panel="beg">
+                <div class="level-panel-meta">Beginner · 25–30 min / session</div>
+                <p>Practice legal baseline placement (striker touching both lines), straight-line fingertip flicks, and clean single-coin corner pocketing without fouls.</p>
+              </div>
+              <div class="level-panel" data-level-panel="int">
+                <div class="level-panel-meta">Intermediate · 40–50 min / session</div>
+                <p>Build thin-cut accuracy across opposite pockets, practice 1-wall rebound shots, and sequence reliable queen-plus-cover combinations.</p>
+              </div>
+              <div class="level-panel" data-level-panel="adv">
+                <div class="level-panel-meta">Advanced · 60 min / session</div>
+                <p>Train break-shot precision to open clusters, double-hit cannons, back-shots, and calm end-board strategy under tournament scoring rules.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand-mark" href="index.html">
+            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="2.5"/>
+              <path d="M9 17.5L14 7l5 10.5M10.8 14.5h6.4" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Play<span class="brand-accent">Smart</span></span>
+          </a>
+          <p style="margin:0.55rem 0 0;font-size:0.88rem;color:var(--text-muted);max-width:34ch;">Your Personal Sports Training Hub for structured indoor and outdoor athletic growth.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="indoor.html">Indoor</a>
+          <a href="outdoor.html">Outdoor</a>
+          <a href="drills.html">Drills</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="about.html">About</a>
+        </nav>
+      </div>
+
+      <div class="footer-credit-bar">
+        <div class="equal-credit">
+          <span>CMR School, Kundapally</span>
+          <span class="partner-sep" aria-hidden="true">|</span>
+          <span>Powered by <a href="https://oroindia.com" target="_blank" rel="noopener noreferrer">Oroindia.com</a></span>
+        </div>
+        <div style="font-size:0.82rem;color:var(--text-soft);">© PlaySmart Sports Hub · Pure HTML, CSS &amp; JavaScript</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

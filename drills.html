@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drills &amp; Progress Tracker – PlaySmart Sports Training Hub</title>
+  <meta name="description" content="Step-by-step sports drills with diagrams, repetitions, practice durations, timers, warm-up exercises, safety tips, and localStorage progress tracking.">
+  <link rel="stylesheet" href="style.css">
+  <script>try{var t=JSON.parse(localStorage.getItem('playsmart_theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="index.html">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M9 17.5L14 7l5 10.5M10.8 14.5h6.4" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Play<span class="brand-accent">Smart</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="indoor.html">Indoor</a>
+        <a href="outdoor.html">Outdoor</a>
+        <a href="drills.html" class="active">Drills</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="about.html">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn desktop-only" data-theme-toggle aria-label="Switch theme"></button>
+        <button type="button" class="btn btn-primary btn-sm desktop-only" data-auth-open>Sign Up</button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <nav aria-label="Mobile navigation">
+        <a href="index.html">Home</a>
+        <a href="indoor.html">Indoor Sports</a>
+        <a href="outdoor.html">Outdoor Sports</a>
+        <a href="drills.html" class="active">Drills &amp; Tracker</a>
+        <a href="quiz.html">Interactive Quiz</a>
+        <a href="about.html">About &amp; Credits</a>
+      </nav>
+      <div class="mobile-drawer-actions">
+        <button type="button" class="icon-btn" data-theme-toggle style="flex:1;"></button>
+        <button type="button" class="btn btn-primary btn-sm" data-auth-open style="flex:1;">Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <img class="hero-bg" src="assets/hero-stadium.jpg" alt="Athletic training track and pitch">
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container page-hero-inner">
+        <div class="hero-kicker">Step-by-Step Coaching &amp; Tracker</div>
+        <h1>Practice Drills &amp; Progress Tracker</h1>
+        <p>Filter drills by sport or level, run live session countdown timers, check off completed sets, and keep every minute saved locally.</p>
+      </div>
+    </section>
+
+    <!-- Live Practice Progress Summary -->
+    <section class="section" style="padding-bottom:1.5rem;">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:1.25rem;">
+          <div>
+            <div class="section-kicker">Saved Locally</div>
+            <h2>Your Practice Log</h2>
+          </div>
+          <div>
+            <button type="button" class="btn btn-secondary btn-sm" id="reset-progress-btn">Reset Progress</button>
+            <div id="reset-confirm-bar" style="display:none;align-items:center;gap:0.5rem;">
+              <span style="font-size:0.84rem;color:var(--text-muted);">Clear all saved drills?</span>
+              <button type="button" class="btn btn-primary btn-sm" id="reset-yes-btn">Yes, Clear</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="reset-cancel-btn">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="snapshot-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+          <div class="stat-tile">
+            <div class="stat-label">Drills Completed</div>
+            <div class="stat-value" id="tracker-count">0 / 18</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Completion Rate</div>
+            <div class="stat-value" id="tracker-pct">0%</div>
+            <div class="progress-track" style="margin-top:0.55rem;"><div class="progress-fill" id="tracker-bar"></div></div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Minutes Logged</div>
+            <div class="stat-value" id="tracker-mins">0 min</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Drills Filter & Library -->
+    <section class="section" style="padding-top:1.5rem;">
+      <div class="container">
+        <div class="controls-panel">
+          <div class="filter-group">
+            <label class="sr-only" for="filter-search">Search drills</label>
+            <input class="field-input" id="filter-search" type="search" placeholder="Search drill name or skill...">
+
+            <label class="sr-only" for="filter-category">Category</label>
+            <select class="field-select" id="filter-category">
+              <option value="all">All Categories</option>
+              <option value="indoor">Indoor Sports</option>
+              <option value="outdoor">Outdoor Sports</option>
+            </select>
+
+            <label class="sr-only" for="filter-sport">Sport</label>
+            <select class="field-select" id="filter-sport">
+              <option value="all">All Sports</option>
+              <option value="Badminton">Badminton</option>
+              <option value="Chess">Chess</option>
+              <option value="Table Tennis">Table Tennis</option>
+              <option value="Carrom">Carrom</option>
+              <option value="Cricket">Cricket</option>
+              <option value="Football">Football</option>
+              <option value="Basketball">Basketball</option>
+              <option value="Volleyball">Volleyball</option>
+            </select>
+
+            <label class="sr-only" for="filter-level">Level</label>
+            <select class="field-select" id="filter-level">
+              <option value="all">All Levels</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="meta-line tabular" id="drills-showing">Showing 18 of 18 drills</div>
+        </div>
+
+        <div class="grid-2" id="drills-grid"></div>
+      </div>
+    </section>
+
+    <!-- Warm-up Routine Checklist -->
+    <section class="section section-alt reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Before You Start</div>
+            <h2>Pre-Session Warm-up Routine</h2>
+            <p>Check off each activation move before stepping onto the court, board, or field.</p>
+          </div>
+        </div>
+        <div class="routine-list" id="warmup-list"></div>
+      </div>
+    </section>
+
+    <!-- Sports Safety Tips Checklist -->
+    <section class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Train Smart &amp; Stay Healthy</div>
+            <h2>Sports Safety Guidelines</h2>
+            <p>Protect joints, hydration, and long-term progress every training day.</p>
+          </div>
+        </div>
+        <div class="routine-list" id="safety-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand-mark" href="index.html">
+            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="2.5"/>
+              <path d="M9 17.5L14 7l5 10.5M10.8 14.5h6.4" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Play<span class="brand-accent">Smart</span></span>
+          </a>
+          <p style="margin:0.55rem 0 0;font-size:0.88rem;color:var(--text-muted);max-width:34ch;">Your Personal Sports Training Hub for structured indoor and outdoor athletic growth.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="indoor.html">Indoor</a>
+          <a href="outdoor.html">Outdoor</a>
+          <a href="drills.html">Drills</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="about.html">About</a>
+        </nav>
+      </div>
+
+      <div class="footer-credit-bar">
+        <div class="equal-credit">
+          <span>CMR School, Kundapally</span>
+          <span class="partner-sep" aria-hidden="true">|</span>
+          <span>Powered by <a href="https://oroindia.com" target="_blank" rel="noopener noreferrer">Oroindia.com</a></span>
+        </div>
+        <div style="font-size:0.82rem;color:var(--text-soft);">© PlaySmart Sports Hub · Pure HTML, CSS &amp; JavaScript</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Sports Quiz – PlaySmart Sports Training Hub</title>
+  <meta name="description" content="Challenge your knowledge of indoor sports, outdoor sports, tactics, warm-ups, and safety rules with instant feedback and score calculation.">
+  <link rel="stylesheet" href="style.css">
+  <script>try{var t=JSON.parse(localStorage.getItem('playsmart_theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="index.html">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M9 17.5L14 7l5 10.5M10.8 14.5h6.4" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Play<span class="brand-accent">Smart</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="indoor.html">Indoor</a>
+        <a href="outdoor.html">Outdoor</a>
+        <a href="drills.html">Drills</a>
+        <a href="quiz.html" class="active">Quiz</a>
+        <a href="about.html">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn desktop-only" data-theme-toggle aria-label="Switch theme"></button>
+        <button type="button" class="btn btn-primary btn-sm desktop-only" data-auth-open>Sign Up</button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <nav aria-label="Mobile navigation">
+        <a href="index.html">Home</a>
+        <a href="indoor.html">Indoor Sports</a>
+        <a href="outdoor.html">Outdoor Sports</a>
+        <a href="drills.html">Drills &amp; Tracker</a>
+        <a href="quiz.html" class="active">Interactive Quiz</a>
+        <a href="about.html">About &amp; Credits</a>
+      </nav>
+      <div class="mobile-drawer-actions">
+        <button type="button" class="icon-btn" data-theme-toggle style="flex:1;"></button>
+        <button type="button" class="btn btn-primary btn-sm" data-auth-open style="flex:1;">Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <img class="hero-bg" src="assets/outdoor-field.jpg" alt="Outdoor sports championship field">
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container page-hero-inner">
+        <div class="hero-kicker">Check Your Understanding</div>
+        <h1>Interactive Sports Quiz</h1>
+        <p>Test your command of indoor and outdoor rules, coaching cues, warm-up routines, and safety standards with instant explanations.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-2" style="max-width:780px;margin:0 auto 1.5rem;">
+          <div class="stat-tile">
+            <div class="stat-label">Best Recorded Score</div>
+            <div class="stat-value" id="quiz-best-score">Not attempted</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Total Attempts</div>
+            <div class="stat-value" id="quiz-attempts-count">0</div>
+          </div>
+        </div>
+
+        <div class="quiz-shell" id="quiz-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand-mark" href="index.html">
+            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="2.5"/>
+              <path d="M9 17.5L14 7l5 10.5M10.8 14.5h6.4" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Play<span class="brand-accent">Smart</span></span>
+          </a>
+          <p style="margin:0.55rem 0 0;font-size:0.88rem;color:var(--text-muted);max-width:34ch;">Your Personal Sports Training Hub for structured indoor and outdoor athletic growth.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="indoor.html">Indoor</a>
+          <a href="outdoor.html">Outdoor</a>
+          <a href="drills.html">Drills</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="about.html">About</a>
+        </nav>
+      </div>
+
+      <div class="footer-credit-bar">
+        <div class="equal-credit">
+          <span>CMR School, Kundapally</span>
+          <span class="partner-sep" aria-hidden="true">|</span>
+          <span>Powered by <a href="https://oroindia.com" target="_blank" rel="noopener noreferrer">Oroindia.com</a></span>
+        </div>
+        <div style="font-size:0.82rem;color:var(--text-soft);">© PlaySmart Sports Hub · Pure HTML, CSS &amp; JavaScript</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

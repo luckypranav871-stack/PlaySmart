@@ -1,0 +1,6 @@
+{
+  "name": "Beginner to Pro Level Sports Academy",
+  "description": "A visual-first 30-day sports training academy with position-specific drills, interactive tactical diagrams, AI-powered sport generation, and selection-readiness tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

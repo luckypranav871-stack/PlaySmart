@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Outdoor Sports – PlaySmart Sports Training Hub</title>
+  <meta name="description" content="Complete outdoor sports training guides for Cricket, Football, Basketball, and Volleyball with gear requirements and Beginner to Advanced levels.">
+  <link rel="stylesheet" href="style.css">
+  <script>try{var t=JSON.parse(localStorage.getItem('playsmart_theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="index.html">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M9 17.5L14 7l5 10.5M10.8 14.5h6.4" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Play<span class="brand-accent">Smart</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="indoor.html">Indoor</a>
+        <a href="outdoor.html" class="active">Outdoor</a>
+        <a href="drills.html">Drills</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="about.html">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn desktop-only" data-theme-toggle aria-label="Switch theme"></button>
+        <button type="button" class="btn btn-primary btn-sm desktop-only" data-auth-open>Sign Up</button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <nav aria-label="Mobile navigation">
+        <a href="index.html">Home</a>
+        <a href="indoor.html">Indoor Sports</a>
+        <a href="outdoor.html" class="active">Outdoor Sports</a>
+        <a href="drills.html">Drills &amp; Tracker</a>
+        <a href="quiz.html">Interactive Quiz</a>
+        <a href="about.html">About &amp; Credits</a>
+      </nav>
+      <div class="mobile-drawer-actions">
+        <button type="button" class="icon-btn" data-theme-toggle style="flex:1;"></button>
+        <button type="button" class="btn btn-primary btn-sm" data-auth-open style="flex:1;">Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <img class="hero-bg" src="assets/outdoor-field.jpg" alt="Outdoor grass championship sports field">
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container page-hero-inner">
+        <div class="hero-kicker">Field, Pitch &amp; Team Performance</div>
+        <h1>Outdoor Sports Training Guides</h1>
+        <p>Build explosive stamina, teamwork, and reliable match execution across Cricket, Football, Basketball, and Volleyball.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:2rem;">
+          <div class="tabs-bar" role="tablist" aria-label="Filter outdoor sports">
+            <button type="button" class="tab-btn active" data-sport-jump="all">All Outdoor (4)</button>
+            <button type="button" class="tab-btn" data-sport-jump="cricket">Cricket</button>
+            <button type="button" class="tab-btn" data-sport-jump="football">Football</button>
+            <button type="button" class="tab-btn" data-sport-jump="basketball">Basketball</button>
+            <button type="button" class="tab-btn" data-sport-jump="volleyball">Volleyball</button>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="drills.html?category=outdoor">Outdoor Drills Only →</a>
+        </div>
+
+        <!-- 1. CRICKET -->
+        <article class="sport-guide reveal" id="cricket" data-level-group>
+          <div class="sport-guide-grid">
+            <div class="sport-guide-visual">
+              <img src="assets/cricket.jpg" alt="Cricket batter executing a clean forward defense">
+            </div>
+            <div class="sport-guide-content">
+              <div class="meta-line">Outdoor · Team Sport · Bat, Ball &amp; Field</div>
+              <h2>Cricket</h2>
+              <p>Complete pitch-ready foundation covering batting balance, fourth-stump bowling discipline, sharp ring fielding, and composed strike rotation.</p>
+
+              <div class="sport-facts">
+                <div>
+                  <h4>Equipment Required</h4>
+                  <ul>
+                    <li>Willow bat matching your height</li>
+                    <li>Leather or tennis practice balls</li>
+                    <li>Helmet, pads, gloves &amp; guard</li>
+                    <li>Stumps, cones &amp; hydration bottle</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Core Skill Focus</h4>
+                  <ul>
+                    <li>V-grip, side-on stance &amp; still head</li>
+                    <li>Forward defense &amp; cover drive</li>
+                    <li>Consistent good-length bowling</li>
+                    <li>Low pickup &amp; flat direct throws</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div style="margin-top:1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+                <div class="tabs-bar" role="tablist" aria-label="Cricket training level">
+                  <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-level-tab="beg">Beginner</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-level-tab="int">Intermediate</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-level-tab="adv">Advanced</button>
+                </div>
+                <a class="btn btn-primary btn-sm" href="drills.html?sport=Cricket">Open Cricket Drills</a>
+              </div>
+
+              <div class="level-panel active" data-level-panel="beg">
+                <div class="level-panel-meta">Beginner · 45 min / session</div>
+                <p>Master balanced batting stance, straight-bat forward defense against underarm feeds, upright seam grip, and safe two-handed ground fielding.</p>
+              </div>
+              <div class="level-panel" data-level-panel="int">
+                <div class="level-panel-meta">Intermediate · 60–75 min / session</div>
+                <p>Develop cover and straight drives through cone gates, hit a fourth-stump bowling target mat consistently, and call crisp singles between wickets.</p>
+              </div>
+              <div class="level-panel" data-level-panel="adv">
+                <div class="level-panel-meta">Advanced · 90–120 min / session</div>
+                <p>Execute death-overs scenario chases, yorker/slower-ball mixes, reading turn out of the hand, and high-tempo fielding relay simulations.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. FOOTBALL -->
+        <article class="sport-guide reveal" id="football" data-level-group>
+          <div class="sport-guide-grid">
+            <div class="sport-guide-visual">
+              <img src="assets/football.jpg" alt="Football player controlling ball on sunlit grass field">
+            </div>
+            <div class="sport-guide-content">
+              <div class="meta-line">Outdoor · Team Sport · Pace &amp; Passing</div>
+              <h2>Football</h2>
+              <p>Fluid ball control, smart passing triangles, relentless pressing fitness, and clinical finishing angles across every pitch position.</p>
+
+              <div class="sport-facts">
+                <div>
+                  <h4>Equipment Required</h4>
+                  <ul>
+                    <li>Size 4 or 5 match football</li>
+                    <li>Turf or firm-ground boots</li>
+                    <li>Shin guards &amp; high socks</li>
+                    <li>Training cones &amp; bibs</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Core Skill Focus</h4>
+                  <ul>
+                    <li>Inside-foot cushion &amp; scanning</li>
+                    <li>Two-touch passing triangles</li>
+                    <li>1v1 jockeying &amp; dribbling feints</li>
+                    <li>Side-netting composed finishing</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div style="margin-top:1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+                <div class="tabs-bar" role="tablist" aria-label="Football training level">
+                  <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-level-tab="beg">Beginner</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-level-tab="int">Intermediate</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-level-tab="adv">Advanced</button>
+                </div>
+                <a class="btn btn-primary btn-sm" href="drills.html?sport=Football">Open Football Drills</a>
+              </div>
+
+              <div class="level-panel active" data-level-panel="beg">
+                <div class="level-panel-meta">Beginner · 45 min / session</div>
+                <p>Practice inside-foot wall passes with both feet, gentle toe-taps, straight cone dribbling keeping the ball close, and firm ankle contact on shots.</p>
+              </div>
+              <div class="level-panel" data-level-panel="int">
+                <div class="level-panel-meta">Intermediate · 60 min / session</div>
+                <p>Master 4v2 Rondo circles with pre-pass shoulder scans, one-two give-and-go runs, side-on defensive jockeying, and driven crosses.</p>
+              </div>
+              <div class="level-panel" data-level-panel="adv">
+                <div class="level-panel-meta">Advanced · 90 min / session</div>
+                <p>Train pressing traps, cross-field switches of play, curved runs behind high back lines, and fatigued box finishing drills.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. BASKETBALL -->
+        <article class="sport-guide reveal" id="basketball" data-level-group>
+          <div class="sport-guide-grid">
+            <div class="sport-guide-visual">
+              <svg viewBox="0 0 420 340" aria-hidden="true">
+                <rect width="420" height="340" fill="#7A4420"/>
+                <rect x="28" y="24" width="364" height="292" fill="#A96432" stroke="#FFFFFF" stroke-width="3"/>
+                <rect x="142" y="24" width="136" height="120" fill="rgba(11,20,36,0.28)" stroke="#FFFFFF" stroke-width="2.5"/>
+                <circle cx="210" cy="144" r="38" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+                <circle cx="210" cy="48" r="10" fill="none" stroke="#FF6338" stroke-width="3"/>
+                <path d="M92 222 Q160 92 210 56" fill="none" stroke="#FDE047" stroke-width="3.5" stroke-dasharray="7 5"/>
+                <circle cx="92" cy="222" r="24" fill="#E6481E" stroke="#0B1424" stroke-width="2.5"/>
+                <path d="M68 222h48M92 198v48" stroke="#0B1424" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="sport-guide-content">
+              <div class="meta-line">Outdoor &amp; Indoor · Court IQ · Handles &amp; Arc</div>
+              <h2>Basketball</h2>
+              <p>Explosive court agility paired with pure shooting mechanics, tight two-hand ball handling, tenacious box-outs, and smart screen reads.</p>
+
+              <div class="sport-facts">
+                <div>
+                  <h4>Equipment Required</h4>
+                  <ul>
+                    <li>Size 6 or 7 rubber/leather basketball</li>
+                    <li>High-traction ankle-support shoes</li>
+                    <li>Standard 10 ft hoop &amp; court lines</li>
+                    <li>Marker cones &amp; water bottle</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Core Skill Focus</h4>
+                  <ul>
+                    <li>Low fingertip dribbling (eyes up)</li>
+                    <li>B.E.E.F. shooting form &amp; arc</li>
+                    <li>Lateral defensive slides &amp; closeouts</li>
+                    <li>Box-out rebounding &amp; outlet passes</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div style="margin-top:1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+                <div class="tabs-bar" role="tablist" aria-label="Basketball training level">
+                  <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-level-tab="beg">Beginner</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-level-tab="int">Intermediate</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-level-tab="adv">Advanced</button>
+                </div>
+                <a class="btn btn-primary btn-sm" href="drills.html?sport=Basketball">Open Basketball Drills</a>
+              </div>
+
+              <div class="level-panel active" data-level-panel="beg">
+                <div class="level-panel-meta">Beginner · 40 min / session</div>
+                <p>Build confident right/left pound dribbles, crisp chest passes, close-range Mikan layups, and balanced form shooting five feet from the hoop.</p>
+              </div>
+              <div class="level-panel" data-level-panel="int">
+                <div class="level-panel-meta">Intermediate · 60 min / session</div>
+                <p>Run 5-spot catch-and-shoot sequences, crossover-to-pull-up combos, zig-zag defensive lane slides, and firm hip-contact box-outs.</p>
+              </div>
+              <div class="level-panel" data-level-panel="adv">
+                <div class="level-panel-meta">Advanced · 75–90 min / session</div>
+                <p>Train live pick-and-roll reads against hedges, game-speed euro-step finishes, shell help defense rotations, and clutch free throws under fatigue.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. VOLLEYBALL -->
+        <article class="sport-guide reveal" id="volleyball" data-level-group>
+          <div class="sport-guide-grid">
+            <div class="sport-guide-visual">
+              <svg viewBox="0 0 420 340" aria-hidden="true">
+                <rect width="420" height="340" fill="#1E3A5F"/>
+                <rect x="44" y="34" width="332" height="272" fill="#C97E4B" stroke="#FFFFFF" stroke-width="3"/>
+                <line x1="32" y1="170" x2="388" y2="170" stroke="#0B1424" stroke-width="6"/>
+                <line x1="32" y1="170" x2="388" y2="170" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="8 6"/>
+                <line x1="44" y1="108" x2="376" y2="108" stroke="rgba(255,255,255,0.6)" stroke-dasharray="5 4"/>
+                <line x1="44" y1="232" x2="376" y2="232" stroke="rgba(255,255,255,0.6)" stroke-dasharray="5 4"/>
+                <path d="M126 266 Q200 180 264 118" fill="none" stroke="#FDE047" stroke-width="3.5" stroke-dasharray="7 5"/>
+                <circle cx="126" cy="266" r="10" fill="#E6481E" stroke="#FFFFFF" stroke-width="2.5"/>
+                <circle cx="264" cy="118" r="20" fill="#FFFFFF" stroke="#0B1424" stroke-width="2"/>
+                <path d="M246 112c10 8 24 8 36 0M246 126c10-8 24-8 36 0" stroke="#1E3A5F" stroke-width="2" fill="none"/>
+              </svg>
+            </div>
+            <div class="sport-guide-content">
+              <div class="meta-line">Outdoor &amp; Indoor · Team Sync · Jump &amp; Dig</div>
+              <h2>Volleyball</h2>
+              <p>Explosive teamwork built on three clean touches—master flat forearm platforms, soft hand setting, 4-step approaches, and fearless floor defense.</p>
+
+              <div class="sport-facts">
+                <div>
+                  <h4>Equipment Required</h4>
+                  <ul>
+                    <li>Lightweight composite volleyball</li>
+                    <li>Standard court net &amp; boundary lines</li>
+                    <li>Supportive court shoes &amp; knee pads</li>
+                    <li>Chalk/tape for target zones</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Core Skill Focus</h4>
+                  <ul>
+                    <li>Locked flat forearm passing platform</li>
+                    <li>Overhead finger triangle setting</li>
+                    <li>4-step approach &amp; high wrist snap</li>
+                    <li>Double-block seam sealing &amp; digs</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div style="margin-top:1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+                <div class="tabs-bar" role="tablist" aria-label="Volleyball training level">
+                  <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-level-tab="beg">Beginner</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-level-tab="int">Intermediate</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-level-tab="adv">Advanced</button>
+                </div>
+                <a class="btn btn-primary btn-sm" href="drills.html?sport=Volleyball">Open Volleyball Drills</a>
+              </div>
+
+              <div class="level-panel active" data-level-panel="beg">
+                <div class="level-panel-meta">Beginner · 40 min / session</div>
+                <p>Practice underarm passing toward a stationary partner, overhead window-frame sets against a wall, and consistent low-toss underhand/float serves.</p>
+              </div>
+              <div class="level-panel" data-level-panel="int">
+                <div class="level-panel-meta">Intermediate · 60 min / session</div>
+                <p>Target Zone 2/3 with serve-receive passes, drill the L-R-L approach plant, practice pin-to-pin block shuffles, and cover tips in back-row rotation.</p>
+              </div>
+              <div class="level-panel" data-level-panel="adv">
+                <div class="level-panel-meta">Advanced · 90 min / session</div>
+                <p>Master jump-float seam serving, quick middle-tempo offense, double-block seam sealing, and out-of-system bump setting during high-tempo 6v6 sets.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand-mark" href="index.html">
+            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="2.5"/>
+              <path d="M9 17.5L14 7l5 10.5M10.8 14.5h6.4" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Play<span class="brand-accent">Smart</span></span>
+          </a>
+          <p style="margin:0.55rem 0 0;font-size:0.88rem;color:var(--text-muted);max-width:34ch;">Your Personal Sports Training Hub for structured indoor and outdoor athletic growth.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="indoor.html">Indoor</a>
+          <a href="outdoor.html">Outdoor</a>
+          <a href="drills.html">Drills</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="about.html">About</a>
+        </nav>
+      </div>
+
+      <div class="footer-credit-bar">
+        <div class="equal-credit">
+          <span>CMR School, Kundapally</span>
+          <span class="partner-sep" aria-hidden="true">|</span>
+          <span>Powered by <a href="https://oroindia.com" target="_blank" rel="noopener noreferrer">Oroindia.com</a></span>
+        </div>
+        <div style="font-size:0.82rem;color:var(--text-soft);">© PlaySmart Sports Hub · Pure HTML, CSS &amp; JavaScript</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
